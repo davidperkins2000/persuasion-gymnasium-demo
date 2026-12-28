@@ -132,6 +132,21 @@ details{border-top:2px solid var(--ink);padding-top:6px}summary{font:800 20px/1.
 .search{display:grid;gap:8px;max-width:560px}.search label{font-weight:600}.search input{font:16px/1.4 Figtree,sans-serif;width:100%;min-height:52px;padding:10px 16px;border:0;border-radius:12px;background:#fff;color:#2b1238;color-scheme:light;-webkit-appearance:none;appearance:none}.search input::placeholder{color:#6b5676;opacity:1}.search input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .found{padding-top:24px;font-weight:600}
 .searching #topics,.searching .up,.searching .about p{display:none}.searching .group{padding-block:22px 0}
+/* the path of a sale */
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:2px solid #ffffff66;border-radius:12px;color:#fff;font-weight:600;font-size:15px;text-decoration:none}.tabs [aria-current]{background:var(--sun);border-color:var(--sun);color:var(--plum)}
+.explore h4,.label{margin:0 0 2px;font:600 15px/1.4 Figtree,sans-serif;color:var(--soft)}
+.links{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}.links a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:12px;background:var(--card);color:var(--ink);font-weight:600;text-underline-offset:3px}
+ol.links{counter-reset:o}ol.links a::before{counter-increment:o;content:counter(o) ".";margin-right:6px}
+.basis{font-size:14px;color:var(--soft);max-width:62ch}.basis a{color:inherit}
+.path{margin:0;padding:0;list-style:none;counter-reset:s}.path>li{counter-increment:s;position:relative;display:grid;gap:14px;padding:4px 0 34px 54px}
+.path>li::before{content:counter(s);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:var(--sun);color:var(--plum);font:800 19px/38px Gabarito,sans-serif;text-align:center}
+.path>li:not(:last-child)::after{content:"";position:absolute;left:18px;top:44px;bottom:6px;width:2px;background:var(--line)}
+.path h3,.playbook h3{font-size:22px;line-height:1.25;padding-top:4px}.path p,.points p,.playbook p,.aside p,.kinds p{max-width:62ch}
+.aside{background:var(--card);border-radius:12px;padding:14px 16px;margin:0;display:grid;gap:6px;max-width:calc(62ch + 32px)}.idea+.aside{margin-top:24px}
+.points{margin:0;padding:0;list-style:none}.points li{display:grid;gap:4px;padding:14px 0;border-top:1px solid var(--line)}
+.kinds,.key-list{margin:0}.kinds>div{padding:16px 0 20px;border-top:1px solid var(--line)}.kinds dt{font:800 20px/1.25 Gabarito,sans-serif}.kinds dd{margin:4px 0 0}.kinds .label{margin-top:10px;max-width:none}
+.key-list{display:grid;gap:12px}.key-list dt{font-weight:600}.key-list dd{margin:0}
+.playbook{display:grid;gap:12px;padding:18px 0 28px;border-top:1px solid var(--line)}
 .up{display:inline-block;padding-block:12px;color:inherit;font-size:15px;text-underline-offset:3px}
 .note{padding-block:28px 48px}
 .how{padding-block:8px 44px;display:grid;gap:20px}
