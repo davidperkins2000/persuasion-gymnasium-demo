@@ -127,7 +127,7 @@ ${features({ brow: '#1d1a22', nose: '#97613c', lip: '#7c2f2f', width: 7, wary: '
   };
 
   // When each expression shows. Trust and patience run from 0 to 100.
-  const look = { annoyed_below_patience: 22, warm_from_trust: 62, guarded_below_trust: 42, annoyed_after: ['push', 'failed_close', 'repeat'] };
+  const look = { annoyed_below_patience: 22, warm_from_trust: 62, guarded_below_trust: 42, annoyed_after: ['failed_close', 'repeat'] };
 
   const drawing = (c, view, fit, room, mood = 'guarded') => `<svg class="face ${mood}" viewBox="${view}" preserveAspectRatio="${fit}" role="img" aria-label="${c.alt}">${room ? c.room : ''}<g class="who">${c.person}</g></svg>`;
   const api = { cast, look, drawing };

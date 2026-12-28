@@ -7,7 +7,6 @@
     const order = T.stages.map(s => s.id), rank = s => order.indexOf(s.id);
     return {
       buyer: situation => byId[at(situation)],
-      // A reply with no stage is pushing, which suits none of them.
       reply(move, situation) { const all = of(move); return byId[all.includes(at(situation)) ? at(situation) : all[0]] || null; },
       suits: (move, situation) => of(move).includes(at(situation)),
       // The step of the persuasion loop a player kept missing, or null when a call shows no clear pattern. rows come from the debrief.
@@ -16,7 +15,7 @@
         const H = T.habits, weak = rows.filter(r => r.pick !== r.best && r.regret >= H.weak), found = {};
         for (const r of weak) {
           const move = r.option.move, buyer = byId[at(r.sit)], mine = this.reply(move, r.sit);
-          const id = !mine ? 'pressed' : rank(mine) > rank(buyer) ? 'ahead' : rank(mine) < rank(buyer) ? 'behind' : H.same_stage[move];
+          const id = rank(mine) > rank(buyer) ? 'ahead' : rank(mine) < rank(buyer) ? 'behind' : H.same_stage[move];
           if (id) (found[id] ||= []).push(r);
         }
         const [id, list] = Object.entries(found).sort((a, b) => b[1].length - a[1].length)[0] || [];
