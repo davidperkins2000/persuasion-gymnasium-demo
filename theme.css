@@ -218,3 +218,4 @@ ol.links{counter-reset:o}ol.links a::before{counter-increment:o;content:counter(
 @media(min-width:820px){.shelf>header,.back{padding-inline:32px}.back{padding-top:12px}}
 @media(min-width:1160px){.shelf>header,.back{padding-inline:max(36px,calc(50vw - 640px))}}
 .path p.themes{margin-top:12px}
+.known{display:grid;gap:10px;margin-top:28px}.known h3{font-size:22px;line-height:1.25}.known p{max-width:62ch}.known .glance{margin-bottom:4px;max-width:calc(62ch + 32px)}
