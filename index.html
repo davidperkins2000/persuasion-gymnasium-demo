@@ -30,6 +30,10 @@
  </div>
 </header>
 <main>
+ <section class="field">
+  <h2>These examples: property management</h2>
+  <p>You work for a property management agency, and each buyer is a landlord you want to win over. The rules of persuasion you’ll practise hold in any kind of selling.</p>
+ </section>
  <section id="choose" aria-labelledby="choose-title">
   <h2 class="bar" id="choose-title">Choose your buyer</h2>
   <div class="cast" id="cast"></div>
@@ -48,7 +52,7 @@
  <section class="last">
   <h2>Ready for your first call?</h2>
   <p>Tom’s the easy one. Well, the friendly one.</p>
-  <a class="cta" id="first">Start with Tom</a>
+  <a class="cta" id="first"></a>
   <p class="small">Demo. The buyers, the agencies and all the figures are made up. Nothing you do here is saved or sent.</p>
  </section>
 </main>
@@ -57,11 +61,12 @@
 <script>
 {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), $ = document.getElementById('cast');
+  const phone = '<svg class="phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.5l3 .1 1.6 5-2.3 1.9a14 14 0 0 0 5.6 5.6l1.9-2.3 5 1.6.1 3c0 2-1.7 4.1-4.1 4.1C9.8 21.5 2.5 14.2 2.5 6.6c0-2.4 2.1-4.1 4.1-4.1z" fill="currentColor"/></svg>';
   $.innerHTML = CALLS.map(c => { const a = Cast.cast[c.id];
-    return `<a class="pick" href="play.html?call=${c.id}" style="--c:${a.colour}">${Cast.drawing(a, '44 84 520 516', 'xMidYMin slice', false, a.front)}<div class="card"><h2>${esc(c.buyer)}</h2><p class="who-line">${esc(c.teaser.who)}</p><p>${esc(c.teaser.line)}</p><div class="dots" role="img" aria-label="Difficulty ${c.level} of 5"><span>Difficulty</span>${[1, 2, 3, 4, 5].map(i => `<i class="${i <= c.level ? 'on' : ''}"></i>`).join('')}</div></div><span class="play">Play ${esc(c.buyer)}</span></a>`; }).join('');
+    return `<a class="pick" href="play.html?call=${c.id}" style="--c:${a.colour}">${Cast.drawing(a, '44 84 520 516', 'xMidYMin slice', false, a.front)}<div class="card"><h2>${esc(c.buyer)}</h2><p class="who-line">${esc(c.teaser.who)}</p><p>${esc(c.teaser.line)}</p><div class="dots" role="img" aria-label="Difficulty ${c.level} of 5"><span>Difficulty</span>${[1, 2, 3, 4, 5].map(i => `<i class="${i <= c.level ? 'on' : ''}"></i>`).join('')}</div></div><span class="play">${phone}Call ${esc(c.buyer)}</span></a>`; }).join('');
   document.getElementById('behind').innerHTML = CALLS.map(c => { const a = Cast.cast[c.id];
-    return `<article style="--c:${a.colour}"><div class="pic" aria-hidden="true">${Cast.drawing(a, '150 100 302 302', 'xMidYMin slice', false, a.front)}</div><div><h3>${esc(c.buyer)}</h3><p>${esc(a.behind)}</p><a class="play" href="play.html?call=${c.id}">Play ${esc(c.buyer)}</a></div><ul>${c.teaches.map(t => `<li>${esc(t)}</li>`).join('')}</ul></article>`; }).join('');
-  document.getElementById('first').href = `play.html?call=${CALLS[0].id}`;
+    return `<article style="--c:${a.colour}"><div class="pic" aria-hidden="true">${Cast.drawing(a, '150 100 302 302', 'xMidYMin slice', false, a.front)}</div><div><h3>${esc(c.buyer)}</h3><p>${esc(a.behind)}</p><a class="play" href="play.html?call=${c.id}">${phone}Call ${esc(c.buyer)}</a></div><ul>${c.teaches.map(t => `<li>${esc(t)}</li>`).join('')}</ul></article>`; }).join('');
+  const first = document.getElementById('first'); first.href = `play.html?call=${CALLS[0].id}`; first.innerHTML = `${phone}Call ${esc(CALLS[0].buyer)}`;
   // A buyer looks up when you point at them.
   for (const el of $.children) { const f = el.querySelector('.face'), set = m => () => f.setAttribute('class', 'face ' + m); for (const e of ['mouseenter', 'focus']) el.addEventListener(e, set('warm')); for (const e of ['mouseleave', 'blur']) el.addEventListener(e, set(Cast.cast[CALLS[[...$.children].indexOf(el)].id].front || 'guarded')); }
 }
