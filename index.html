@@ -10,11 +10,11 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800&family=Figtree:wght@400;600&display=swap">
-<link rel="stylesheet" href="theme.css?v=d51b7bfdbd">
+<link rel="stylesheet" href="theme.css?v=4364afbec7">
 </head>
 <body>
 <header class="pitch">
- <div class="name">Persuasion Gymnasium</div>
+ <div class="name">Persuasion Gymnasium<a class="nav" href="explore.html">Explore persuasion</a></div>
  <div class="lead">
   <h1>Train the instincts that win the yes.</h1>
   <p>Persuasion Gymnasium is a sales training platform. Sharpen your skills by practising the timeless rules of persuasion on buyers who push back.</p>
@@ -30,11 +30,22 @@
  </div>
 </header>
 <main>
- <section class="choose">
+ <section class="choose" id="choose">
   <div class="field"><span class="tag">Property management examples</span><p>You work for a property management agency. Each buyer is a landlord you want to win over, and each one works a different set of persuasion muscles.</p></div>
   <h2>Who will you call?</h2>
   <div class="record" id="record" hidden></div>
   <div class="cast" id="cast"></div>
+ </section>
+ <section class="learn">
+  <div class="about"><h2>Explore persuasion</h2><p>What each idea is, how and why it works, and where it comes from.</p><a class="second" href="explore.html">See every idea</a></div>
+  <ul class="topics"><li><a href="explore.html#group-1"><strong>Set the frame</strong><span>5 ideas</span></a></li>
+<li><a href="explore.html#group-2"><strong>Build the relationship</strong><span>7 ideas</span></a></li>
+<li><a href="explore.html#group-3"><strong>Understand the buyer</strong><span>7 ideas</span></a></li>
+<li><a href="explore.html#group-4"><strong>Remove doubt</strong><span>9 ideas</span></a></li>
+<li><a href="explore.html#group-5"><strong>Make the point land</strong><span>5 ideas</span></a></li>
+<li><a href="explore.html#group-6"><strong>Agree the terms</strong><span>6 ideas</span></a></li>
+<li><a href="explore.html#group-7"><strong>Help them decide</strong><span>9 ideas</span></a></li>
+<li><a href="explore.html#group-8"><strong>Know what not to do</strong><span>4 ideas</span></a></li></ul>
  </section>
  <section class="how">
   <h2>How a session works</h2>
@@ -46,19 +57,19 @@
   <p class="small">The principles come from published research and long sales practice. This is a demo: the buyers, the agencies and all the figures are made up, and your results are kept only in this browser. Nothing is sent to us.</p>
  </section>
 </main>
-<script src="calls/list.js?v=d51b7bfdbd"></script>
-<script src="cast.js?v=d51b7bfdbd"></script>
-<script src="record.js?v=d51b7bfdbd"></script>
+<script src="calls/list.js?v=4364afbec7"></script>
+<script src="cast.js?v=4364afbec7"></script>
+<script src="record.js?v=4364afbec7"></script>
 <script>
 {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), $ = document.getElementById('cast');
   const phone = '<svg class="phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.5l3 .1 1.6 5-2.3 1.9a14 14 0 0 0 5.6 5.6l1.9-2.3 5 1.6.1 3c0 2-1.7 4.1-4.1 4.1C9.8 21.5 2.5 14.2 2.5 6.6c0-2.4 2.1-4.1 4.1-4.1z" fill="currentColor"/></svg>';
   $.innerHTML = CALLS.map(c => { const a = Cast.cast[c.id];
-    return `<a class="buyer" href="play.html?call=${c.id}" style="--c:${a.colour}">
+    return `<article class="buyer" style="--c:${a.colour}">
       <div class="top"><div class="words"><h3>${esc(c.buyer)}</h3><p class="who-line">${esc(c.teaser.who)}</p><p class="line">${esc(c.teaser.line)}</p><div class="dots" role="img" aria-label="Difficulty ${c.level} of 5"><span>Difficulty</span>${[1, 2, 3, 4, 5].map(i => `<i class="${i <= c.level ? 'on' : ''}"></i>`).join('')}</div></div>${Cast.drawing(a, '96 84 416 416', 'xMidYMin slice', false, a.front)}</div>
-      <span class="play">${phone}Call ${esc(c.buyer)}</span>
+      <a class="play" href="play.html?call=${c.id}">${phone}Call ${esc(c.buyer)}</a>
       <p class="mine" data-id="${c.id}" hidden></p>
-      <div class="behind"><p>${esc(a.behind)}</p><ul>${c.teaches.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div></a>`; }).join('');
+      <div class="behind"><p>${esc(a.behind)}</p><ul>${c.teaches.map(t => `<li>${t.slug ? `<a href="explore.html#${t.slug}">${esc(t.name)}</a>` : esc(t.name)}</li>`).join('')}</ul></div></article>`; }).join('');
   // The player's own results, once there are some.
   const results = () => {
     const all = Record.total(), box = document.getElementById('record'); box.hidden = !all.calls;
@@ -68,7 +79,7 @@
   results(); addEventListener('pageshow', results);
   document.getElementById('record').addEventListener('click', e => { if (e.target.id === 'clear' && confirm('Reset your record? This clears every win, loss and score.')) { Record.clear(); results(); } });
   // A buyer looks up when you point at them.
-  for (const el of $.children) { const f = el.querySelector('.face'), set = m => () => f.setAttribute('class', 'face ' + m); for (const e of ['mouseenter', 'focus']) el.addEventListener(e, set('warm')); for (const e of ['mouseleave', 'blur']) el.addEventListener(e, set(Cast.cast[CALLS[[...$.children].indexOf(el)].id].front || 'guarded')); }
+  for (const el of $.children) { const f = el.querySelector('.face'), set = m => () => f.setAttribute('class', 'face ' + m); for (const e of ['mouseenter', 'focusin']) el.addEventListener(e, set('warm')); for (const e of ['mouseleave', 'focusout']) el.addEventListener(e, set(Cast.cast[CALLS[[...$.children].indexOf(el)].id].front || 'guarded')); }
 }
 </script>
 </body>
