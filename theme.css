@@ -223,3 +223,8 @@ ol.links{counter-reset:o}ol.links a::before{counter-increment:o;content:counter(
 @media(min-width:1160px){.shelf>header,.back{padding-inline:max(36px,calc(50vw - 640px))}}
 .path p.themes{margin-top:12px}
 .known{display:grid;gap:10px;margin-top:28px}.known h3{font-size:22px;line-height:1.25}.known p{max-width:62ch}.known .glance{margin-bottom:4px;max-width:calc(62ch + 32px)}
+/* the logo sits beside the name on every page */
+.name>:first-child,.brand{display:flex;align-items:center;gap:.55em}
+.name>:first-child::before,.brand::before{content:"";flex:none;width:1.8em;height:1.8em;background:url(logo.svg) center/contain no-repeat}
+.name .nav{flex:none}
+@media(max-width:819px){.brand{gap:.45em}.brand::before{width:1.5em;height:1.5em}}
