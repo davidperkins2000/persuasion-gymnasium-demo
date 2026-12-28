@@ -10,7 +10,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800&family=Figtree:wght@400;600&display=swap">
-<link rel="stylesheet" href="theme.css?v=cc98e66c24">
+<link rel="stylesheet" href="theme.css?v=d51b7bfdbd">
 </head>
 <body>
 <header class="pitch">
@@ -33,6 +33,7 @@
  <section class="choose">
   <div class="field"><span class="tag">Property management examples</span><p>You work for a property management agency. Each buyer is a landlord you want to win over, and each one works a different set of persuasion muscles.</p></div>
   <h2>Who will you call?</h2>
+  <div class="record" id="record" hidden></div>
   <div class="cast" id="cast"></div>
  </section>
  <section class="how">
@@ -40,13 +41,14 @@
   <ol>
    <li><h3>Choose what to say</h3><p>Four replies at each step, and up to a dozen exchanges to get your yes.</p></li>
    <li><h3>Watch it land</h3><p>The buyer’s face, words and patience change with every choice you make.</p></li>
-   <li><h3>See what decided it</h3><p>Get your turning point, your missteps and the stronger replies. Then go again.</p></li>
+   <li><h3>Win or lose, see why</h3><p>Get a score out of 100, your turning point and the stronger replies. Then go again and lift your average.</p></li>
   </ol>
-  <p class="small">The principles come from published research and long sales practice. This is a demo: the buyers, the agencies and all the figures are made up, and nothing you do here is saved or sent.</p>
+  <p class="small">The principles come from published research and long sales practice. This is a demo: the buyers, the agencies and all the figures are made up, and your results are kept only in this browser. Nothing is sent to us.</p>
  </section>
 </main>
-<script src="calls/list.js?v=cc98e66c24"></script>
-<script src="cast.js?v=cc98e66c24"></script>
+<script src="calls/list.js?v=d51b7bfdbd"></script>
+<script src="cast.js?v=d51b7bfdbd"></script>
+<script src="record.js?v=d51b7bfdbd"></script>
 <script>
 {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), $ = document.getElementById('cast');
@@ -55,7 +57,16 @@
     return `<a class="buyer" href="play.html?call=${c.id}" style="--c:${a.colour}">
       <div class="top"><div class="words"><h3>${esc(c.buyer)}</h3><p class="who-line">${esc(c.teaser.who)}</p><p class="line">${esc(c.teaser.line)}</p><div class="dots" role="img" aria-label="Difficulty ${c.level} of 5"><span>Difficulty</span>${[1, 2, 3, 4, 5].map(i => `<i class="${i <= c.level ? 'on' : ''}"></i>`).join('')}</div></div>${Cast.drawing(a, '96 84 416 416', 'xMidYMin slice', false, a.front)}</div>
       <span class="play">${phone}Call ${esc(c.buyer)}</span>
+      <p class="mine" data-id="${c.id}" hidden></p>
       <div class="behind"><p>${esc(a.behind)}</p><ul>${c.teaches.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div></a>`; }).join('');
+  // The player's own results, once there are some.
+  const results = () => {
+    const all = Record.total(), box = document.getElementById('record'); box.hidden = !all.calls;
+    box.innerHTML = all.calls ? `<p><strong>Your record: ${Record.count(all)}</strong>Average score ${all.average} out of 100. Kept only in this browser.</p><button class="toggle" id="clear">Reset</button>` : '';
+    for (const p of document.querySelectorAll('.mine')) { const r = Record.of(p.dataset.id); p.hidden = !r.calls; p.textContent = r.calls ? `${Record.count(r)}. Average ${r.average}` : ''; }
+  };
+  results(); addEventListener('pageshow', results);
+  document.getElementById('record').addEventListener('click', e => { if (e.target.id === 'clear' && confirm('Reset your record? This clears every win, loss and score.')) { Record.clear(); results(); } });
   // A buyer looks up when you point at them.
   for (const el of $.children) { const f = el.querySelector('.face'), set = m => () => f.setAttribute('class', 'face ' + m); for (const e of ['mouseenter', 'focus']) el.addEventListener(e, set('warm')); for (const e of ['mouseleave', 'blur']) el.addEventListener(e, set(Cast.cast[CALLS[[...$.children].indexOf(el)].id].front || 'guarded')); }
 }

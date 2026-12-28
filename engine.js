@@ -24,6 +24,7 @@
       this.t = 1; this.used = {}; this.hit = 0; this.cuts = 0; this.surprised = false;
       const lo = P['event.from'], hi = P['event.to'];
       this.surpriseAt = lo + Math.floor(rand() * (hi - lo + 1));
+      this.from = this.peak = this.ready();
       if (!P['event.count'] || (P['event.chance'] < 100 && rand() * 100 >= P['event.chance'])) this.surpriseAt = 0;
     }
     clone(rand) { const c = Object.assign(Object.create(Call.prototype), this); c.S = { ...this.S }; c.used = { ...this.used }; c.terms = this.terms.slice(); c.rand = rand; return c; }
@@ -81,6 +82,22 @@
     // Past the floor is a loss even though the buyer said yes.
     result(end) { return end !== 'deal' ? end : this.fee === null || this.fee >= this.P['deal.floor'] ? 'win' : 'bad_deal'; }
     score() { const P = this.P, b = P['review.floor_score']; return this.fee === null ? null : Math.round(b + (100 - b) * clamp((this.fee - P['deal.floor']) / (P['deal.target'] - P['deal.floor']), 0, 1)); }
+    // One score out of 100 for any finished call. A win never scores below the winning mark and a loss never reaches it.
+    // Win: how well the price held (when a price was offered) and how strong the replies were, in equal parts.
+    // Loss: how close the buyer came to the goal at the best point of the call, and whether the worry came out and was settled.
+    // play is the average number of points lost per reply, from the debrief.
+    grade(result, play) {
+      const P = this.P, b = P['review.floor_score'], floor = P['deal.floor'], top = b - 1;
+      if (result === 'win') {
+        const parts = [1 - clamp(play / P['review.weak_play'], 0, 1)];
+        if (this.fee !== null) parts.push(clamp((this.fee - floor) / (P['deal.target'] - floor), 0, 1));
+        return Math.round(b + (100 - b) * parts.reduce((x, y) => x + y) / parts.length);
+      }
+      if (result === 'bad_deal') return Math.max(0, Math.round(top - P['review.undercut'] * Math.max(1, (floor - this.fee) / P['deal.step'])));
+      const need = this.order ? this.sign : this.advance, share = P['review.worry_share'] / 100;
+      const moved = clamp((this.peak - this.from) / Math.max(1, need - this.from), 0, 1), worry = { hidden: 0, revealed: .5, settled: 1 }[this.concern];
+      return Math.round(top * ((1 - share) * moved + share * worry));
+    }
     // Apply one choice. Returns null while the call continues, or { end, how }.
     step(o) {
       const s = this, P = s.P; let mv = o.move, end = null; s.last = { asked: mv }; const was = s.concern;
@@ -107,7 +124,7 @@
         if (o.fee || (s.fee && o.topic !== 'price')) s.reprice();
         s.patience = Math.min(100, s.patience);
       }
-      s.last.move = mv; s.last.changed = was !== s.concern ? s.concern : null;
+      s.peak = Math.max(s.peak, s.ready()); s.last.move = mv; s.last.changed = was !== s.concern ? s.concern : null;
       if (s.t >= P['length.wrap_up']) lose(P['length.wrap_up_patience']);
       if (!end) {
         if (P['buyer.trust.drift']) s.S.trust = clamp(s.S.trust + P['buyer.trust.drift']);
@@ -138,10 +155,10 @@
       rows.push({ t, sit: sit.name, focus: sit.focus, option: sit.options[i], options: sit.options, pick: i, best, values, before, after, skilled, gain: after - before, regret: values[best] - after, edge: after - values.reduce((a, b) => a + b) / values.length });
       before = after;
     }
-    const result = call.result(end.end), won = result === 'win', good = rows.filter(r => r.regret <= 5 && r.edge > 0), missteps = rows.filter(r => r.regret >= P['review.misstep']);
+    const result = call.result(end.end), won = result === 'win', score = call.grade(result, rows.reduce((a, r) => a + r.regret, 0) / rows.length), good = rows.filter(r => r.regret <= 5 && r.edge > 0), missteps = rows.filter(r => r.regret >= P['review.misstep']);
     const top = (a, f) => a.reduce((m, r) => !m || f(r) > f(m) ? r : m, null);
     let lost = null; if (!won) for (let k = rows.length - 1; k >= 0 && rows[k].skilled < P['review.lost_below']; k--) lost = rows[k];
-    return { call, end, result, won, start, rows, good, missteps, turning: won ? top(good, r => r.gain) : null, lost, worst: top(missteps, r => r.regret) };
+    return { call, end, result, won, score, start, rows, good, missteps, turning: won ? top(good, r => r.gain) : null, lost, worst: top(missteps, r => r.regret) };
   }
   const api = { PLAYERS, Call, rng, chance, debrief };
   if (typeof module !== 'undefined') module.exports = api; else root.Engine = api;

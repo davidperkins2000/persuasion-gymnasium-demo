@@ -26,7 +26,7 @@ function play(SIM) {
   // Terms shown before and during the conversation. A next step has no agreed price, so it shows the usual one.
   const terms = rows => rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join(''), top3 = order ? [`Target ${price}`, pc(target)] : [`Usual ${price}`, pc(P['deal.opening'])];
   $('b-terms').innerHTML = terms([top3, ['Your minimum', pc(floor)], ['Difficulty', SIM.level + ' of 5']]);
-  $('b-rule').textContent = (P['deal.floor_mode'] === 'allow' ? `Go below your minimum and you lose, even if ${name} says yes. ` : '') + `You have up to ${max} exchanges.`;
+  $('b-rule').textContent = `Do that and you win. Anything else is a loss${P['deal.floor_mode'] === 'allow' ? `, and so is a yes below your minimum` : ''}. You have up to ${max} exchanges, and a score out of 100 at the end.`;
   $('b-demo').textContent = `Demo. ${name}, the agency and all the figures are made up.`; $('b-folder').innerHTML = S.folder.map(x => `<li>${esc(x)}</li>`).join('');
 
   let G = null, view = 'brief', busy = false, mindOn = false;
@@ -58,8 +58,9 @@ function play(SIM) {
     const says = end ? (['win', 'bad_deal'].includes(end.result) && end.how === 'closed' ? [end.line] : [G.reply, end.line]) : [G.reply, now.prompt];
     $('bubble').innerHTML = says.filter(Boolean).map(x => `<p>${esc(x)}</p>`).join('');
     $('opts').innerHTML = end ? '' : now.order.map((i, k) => `<button data-i="${i}" id="opt-${L[k]}"><b>${L[k]}</b><span>${esc(now.lines[i][0])}</span></button>`).join('');
-    $('todebrief').hidden = !end; $('c-terms').innerHTML = terms([top3, ['Your minimum', pc(floor)], ['You’ve offered', call.fee === null ? 'Nothing yet' : pc(call.fee)]]);
-    face(end ? (['win', 'bad_deal'].includes(end.result) ? 'warm' : end.result === 'no_sale' ? 'annoyed' : 'neutral') : mood(call));
+    $('outcome').hidden = $('todebrief').hidden = !end; if (!end) $('outcome').textContent = '';
+    $('c-terms').innerHTML = terms([top3, ['Your minimum', pc(floor)], ['You’ve offered', call.fee === null ? 'Nothing yet' : pc(call.fee)]]);
+    face(end ? (['win', 'bad_deal'].includes(end.result) ? 'warm' : ['closed', 'time'].includes(end.how) && end.result !== 'no_sale' ? 'guarded' : 'annoyed') : mood(call));
     const bar = (n, v) => `<div>${n}<span><i style="width:${Math.max(0, Math.round(v))}%"></i></span>${Math.max(0, Math.round(v))}</div>`;
     $('mind').innerHTML = bar('Trust', call.S.trust) + bar('Patience', call.patience) + `<p>On ${esc(name)}’s mind: <strong>${SIM.on_their_mind[call.focus()]}</strong></p>`;
     $('mind').hidden = !mindOn; $('mindbtn').setAttribute('aria-expanded', mindOn); $('mindbtn').textContent = `${mindOn ? 'Hide' : 'Show'} ${name}’s mood`;
@@ -67,7 +68,7 @@ function play(SIM) {
   function pick(btn) {
     if (busy || !btn || G.end) return; busy = true;
     const i = +btn.dataset.i; btn.classList.add('sel'); $('opts').querySelectorAll('button').forEach(b => b.disabled = true); $('bubble').classList.add('wait');
-    setTimeout(() => { choose(i); $('bubble').classList.remove('wait'); draw(); busy = false; if (innerWidth < 820) scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); }, calm ? 0 : 550);
+    setTimeout(() => { choose(i); $('bubble').classList.remove('wait'); draw(); busy = false; if (G.end) setTimeout(finish, 30); if (innerWidth < 820) scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); }, calm ? 0 : 550);
   }
 
   function why(r, tone) {
@@ -76,8 +77,16 @@ function play(SIM) {
     if (tone === 'bad' && r.option.fee && m === 'discount' && r.option.fee < floor) return `You offered ${pc(r.option.fee)}, below your minimum of ${pc(floor)}. From there, no deal could count as a win.`;
     return SIM.why[key][tone];
   }
+  // The call is over: score it, add it to the player's record once, and say who won.
+  function finish() {
+    if (G.d) return G.d;
+    const d = G.d = Engine.debrief(P, G.seed, G.picks); Record.add(SIM.id, d.won, d.score);
+    $('outcome').className = 'outcome' + (d.won ? '' : ' lost'); $('outcome').innerHTML = `<strong>${esc(G.words.verdict(d.call, d.result, d.end.how)[0])}</strong><span>${d.score} out of 100</span>`;
+    return d;
+  }
+  const tally = (label, r) => `<div><dt>${label}</dt><dd>${Record.count(r)}</dd><dd class="avg">Average score ${r.average}</dd></div>`;
   function debrief() {
-    const d = Engine.debrief(P, G.seed, G.picks), c = d.call, said = r => esc(G.log[r.t - 1].lines[r.pick][0]), n = x => Math.round(x) + '%';
+    const d = finish(), c = d.call, said = r => esc(G.log[r.t - 1].lines[r.pick][0]), n = x => Math.round(x) + '%';
     const how = d.end.how, [title, text] = G.words.verdict(c, d.result, how);
     const best = (a, f, k) => a.slice().sort((x, y) => f(y) - f(x)).slice(0, k).sort((x, y) => x.t - y.t);
     const mark = d.won ? d.turning : d.lost, lastRow = d.rows.at(-1);
@@ -89,9 +98,10 @@ function play(SIM) {
         : `<h3>Point of no return, exchange ${mark.t}</h3><p>You said <q>${said(mark)}</q></p><p>${mark.regret >= 10 || mark.option.fee < floor && mark.option.fee ? why(mark, 'bad') + ' ' : ''}After this, even a strong player would rarely have won.</p>`;
     const item = (r, tone) => `<div class="item"><p>Exchange ${r.t}. <q>${said(r)}</q></p><p>${why(r, tone)}</p>${tone === 'bad' ? `<p><strong>Stronger:</strong> <q>${esc(G.log[r.t - 1].lines[r.best][0])}</q></p>` : ''}</div>`;
     const nx = d.worst ? SIM.next[d.worst.option.move] : SIM.next.none;
-    $('debrief').innerHTML = `<div class="verdict ${['bad_deal', 'no_sale'].includes(d.result) ? 'lost' : ''}"><h1 tabindex="-1" id="verdict">${title}</h1><p>${esc(text)}</p></div>
+    $('debrief').innerHTML = `<div class="verdict ${d.won ? '' : 'lost'}"><div><h1 tabindex="-1" id="verdict">${title}</h1><p>${esc(text)}</p></div><div class="score"><strong>${d.score}</strong><span>out of 100</span></div></div>
     <div class="body">
-    <dl class="terms">${terms(order ? [[d.won || d.result === 'bad_deal' ? `${Price} agreed` : 'Last offer', c.fee === null ? 'None' : pc(c.fee)], ['Target, minimum', `${pc(target)}, ${pc(floor)}`], ['Deal score', d.won ? c.score() : 'None']]
+    <section><h2>Your record</h2><dl class="tally">${tally(`Against ${esc(name)}`, Record.of(SIM.id))}${tally('All buyers', Record.total())}</dl><p class="small">${d.won ? `A win scores from 50 to 100. This score is ${c.fee === null ? 'for how strong your replies were' : `half for the ${price} you held and half for how strong your replies were`}.` : d.result === 'bad_deal' ? 'A loss always scores below 50. The further below your minimum you go, the lower the score.' : `A loss always scores below 50. This score shows how close you came to winning ${esc(name)} over.`} Your record is kept only in this browser.</p></section>
+    <dl class="terms">${terms(order ? [[d.won || d.result === 'bad_deal' ? `${Price} agreed` : 'Last offer', c.fee === null ? 'None' : pc(c.fee)], ['Target, minimum', `${pc(target)}, ${pc(floor)}`], ['Exchanges used', `${d.rows.length} of ${max}`]]
       : [['Exchanges used', `${d.rows.length} of ${max}`], [`${Price} offered`, c.fee === null ? 'None' : pc(c.fee)], ['Your minimum', pc(floor)]])}</dl>
     <div class="two"><section class="key"><h2>What decided it</h2>${decided}</section>
     <section><h2>Your chance of winning</h2><div class="chart">${d.rows.map(r => `<button data-t="${r.t}" class="${mark && r.t === mark.t ? 'mark' : ''}" aria-label="Exchange ${r.t}: ${n(r.after)}. Show in the replay">${Math.round(r.after)}<i style="height:${r.after * .84}%"></i></button>`).join('')}</div><div class="nums" aria-hidden="true">${d.rows.map(r => `<span>${r.t}</span>`).join('')}</div><p class="small">Out of 100, after each exchange, if an average player took over from there. Tap a bar to see that moment.</p></section></div>
