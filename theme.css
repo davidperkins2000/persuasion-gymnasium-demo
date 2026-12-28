@@ -125,7 +125,10 @@ details{border-top:2px solid var(--ink);padding-top:6px}summary{font:800 20px/1.
 .example{background:var(--card);border-radius:12px;padding:14px 16px;font-size:17px}
 .sources{margin:6px 0 0;padding-left:18px;font-size:15px}.sources a{color:inherit;text-underline-offset:3px;display:inline-block;padding-block:4px}.folder a,.body p a{color:inherit;text-underline-offset:3px;font-weight:600}
 .idea summary .aka{color:var(--ink);font-weight:600;margin-top:2px}
-.names{margin:0;padding:0;list-style:none;display:grid;gap:6px}.names a{color:inherit;font-weight:600;text-underline-offset:3px}.names span{color:var(--soft)}
+.idea[open] summary .aka{display:none}
+.known{background:var(--sun);color:var(--plum);border-radius:12px;padding:14px 16px 16px;width:100%;max-width:62ch}
+.known h4{color:inherit}.known ul+h4{margin-top:14px;padding-top:12px;border-top:1px solid #2b123840}
+.names{margin:0;padding:0;list-style:none;display:grid;gap:8px}.names a{color:inherit;font:800 19px/1.25 Gabarito,sans-serif;text-underline-offset:3px;margin-right:6px}.names span,.names p{font-size:15px}.names span{display:inline-block}
 .search{display:grid;gap:8px;max-width:560px}.search label{font-weight:600}.search input{font:16px/1.4 Figtree,sans-serif;width:100%;min-height:52px;padding:10px 16px;border:0;border-radius:12px;background:#fff;color:#2b1238;color-scheme:light;-webkit-appearance:none;appearance:none}.search input::placeholder{color:#6b5676;opacity:1}.search input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .found{padding-top:24px;font-weight:600}
 .searching #topics,.searching .up,.searching .about p{display:none}.searching .group{padding-block:22px 0}
