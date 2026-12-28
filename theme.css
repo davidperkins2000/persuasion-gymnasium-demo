@@ -132,7 +132,7 @@ details{border-top:2px solid var(--ink);padding-top:6px}summary{font:800 20px/1.
 .names{margin:0;padding:0;list-style:none;display:grid;gap:8px}.names a{color:inherit;font-weight:600;text-decoration-color:var(--soft);text-underline-offset:3px;margin-right:6px}.names span,.names p{font-size:15px;color:var(--soft)}.names span{display:inline-block}
 .search{display:grid;gap:8px;max-width:560px}.search label{font-weight:600}.search input{font:16px/1.4 Figtree,sans-serif;width:100%;min-height:52px;padding:10px 16px;border:0;border-radius:12px;background:#fff;color:#2b1238;color-scheme:light;-webkit-appearance:none;appearance:none}.search input::placeholder{color:#6b5676;opacity:1}.search input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .found{padding-top:24px;font-weight:600}
-.searching #topics,.searching .up,.searching .about p{display:none}.searching .group{padding-block:22px 0}
+.searching #topics,.searching #themes,.searching .up,.searching .about p{display:none}.searching .group{padding-block:22px 0}
 /* persuasion progressions */
 .map{margin:0 0 26px;max-width:560px}.map svg{display:block;width:100%;height:auto}.map text{font:13px Figtree,sans-serif;fill:var(--ink);text-anchor:middle}.map .strong{font-weight:600}.map .n{font:800 17px Gabarito,sans-serif}
 .map circle{fill:var(--card);stroke:var(--ink);stroke-width:1.5}.map .line,.map .arc{fill:none;stroke:var(--ink);stroke-width:1.5}.map .arc{stroke-dasharray:4 4}.map marker path{fill:var(--ink)}.map figcaption{font-size:14px;color:var(--soft);margin-top:4px}
@@ -213,3 +213,12 @@ ol.links{counter-reset:o}ol.links a::before{counter-increment:o;content:counter(
 /* the persuasion loop */
 .loop{max-width:440px}.loop circle{stroke-width:2}#loop .path>li{padding-bottom:20px}#loop .path h3{margin-bottom:2px}
 @media(max-width:480px){.tabs{gap:6px}.tabs a{font-size:14px;padding-inline:9px}}
+/* themes beside the stages */
+.fit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;max-width:620px;margin-bottom:20px}.fit ol{margin:0;padding:0;list-style:none;display:grid;grid-auto-rows:minmax(64px,auto)}
+.fit li{display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:center;border-top:1px solid var(--line)}.fit li:last-child{border-bottom:1px solid var(--line)}
+.fit a{color:inherit;text-underline-offset:3px}.fit .at{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:15px;text-decoration:none}.fit .at b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--card);font:800 15px/28px Gabarito,sans-serif;text-align:center}
+.fit li div{display:grid}.fit li div a{padding-block:8px;font-size:15px;line-height:1.3}.fit li div a+a{padding-top:4px}
+.fit .any{display:flex;gap:6px}.fit .any a{writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;width:44px;background:var(--card);border-radius:12px;font-weight:600;font-size:15px;padding-block:12px}
+#themes .ideas>p+p{margin-top:12px}#themes .aside{margin-top:20px}.about .small a,.themes a{color:inherit;text-underline-offset:3px}
+@media(min-width:820px){.fit li{grid-template-columns:150px 1fr}.fit a,.fit .at,.fit li div a,.fit .any a{font-size:16px}.fit .any{gap:8px}.fit .any a{width:52px}}
+@media(max-width:374px){.fit li{grid-template-columns:1fr;gap:0;padding-block:4px}.fit li div{padding-left:36px}}
