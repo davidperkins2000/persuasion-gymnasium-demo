@@ -117,15 +117,15 @@ details{border-top:2px solid var(--ink);padding-top:6px}summary{font:800 20px/1.
 .explore main{display:block}.explore .topics a{border-color:var(--sun)}
 .group{padding-block:36px 8px;display:grid;gap:18px}
 .idea{border-top:1px solid var(--line);padding:0;scroll-margin-top:8px}.idea:last-of-type{border-bottom:1px solid var(--line)}
-.idea summary{display:grid;grid-template-columns:1fr 24px;gap:12px;align-items:center;min-height:60px;padding-block:10px;list-style:none}.idea summary::-webkit-details-marker{display:none}
-.idea summary::after{content:"+";font:600 28px/1 Gabarito,sans-serif;text-align:center}.idea[open] summary::after{content:"–"}
-.idea summary strong{display:block;font:800 20px/1.25 Gabarito,sans-serif}.idea summary small{display:block;font:400 15px/1.4 Figtree,sans-serif;color:var(--soft)}
+.idea>summary{display:grid;grid-template-columns:1fr 24px;gap:12px;align-items:center;min-height:60px;padding-block:10px;list-style:none}.idea>summary::-webkit-details-marker{display:none}
+.idea>summary::after{content:"+";font:600 28px/1 Gabarito,sans-serif;text-align:center}.idea[open]>summary::after{content:"–"}
+.idea>summary strong{display:block;font:800 20px/1.25 Gabarito,sans-serif}.idea>summary small{display:block;font:400 15px/1.4 Figtree,sans-serif;color:var(--soft)}
 .inside{display:grid;gap:16px;padding:4px 0 26px;justify-items:start}.inside>div{max-width:62ch}
 .inside h4{margin:0 0 2px;font:600 15px/1.4 Figtree,sans-serif;color:var(--soft)}
 .example{background:var(--card);border-radius:12px;padding:14px 16px;font-size:17px}
 .sources{margin:6px 0 0;padding-left:18px;font-size:15px}.sources a{color:inherit;text-underline-offset:3px;display:inline-block;padding-block:4px}.folder a,.body p a{color:inherit;text-underline-offset:3px;font-weight:600}
-.idea summary .aka{color:var(--ink);font-weight:600;margin-top:2px}
-.idea[open] summary .aka{display:none}
+.idea>summary .aka{color:var(--ink);font-weight:600;margin-top:2px}
+.idea[open]>summary .aka{display:none}
 .known{border:1px solid var(--line);border-radius:12px;padding:12px 16px 14px;width:100%;max-width:62ch}
 .known ul+h4{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .names{margin:0;padding:0;list-style:none;display:grid;gap:8px}.names a{color:inherit;font-weight:600;text-decoration-color:var(--soft);text-underline-offset:3px;margin-right:6px}.names span,.names p{font-size:15px;color:var(--soft)}.names span{display:inline-block}
@@ -147,6 +147,8 @@ ol.links{counter-reset:o}ol.links a::before{counter-increment:o;content:counter(
 .kinds,.key-list{margin:0}.kinds>div{padding:16px 0 20px;border-top:1px solid var(--line)}.kinds dt{font:800 20px/1.25 Gabarito,sans-serif}.kinds dd{margin:4px 0 0}.kinds .label{margin-top:10px;max-width:none}
 .key-list{display:grid;gap:12px}.key-list dt{font-weight:600}.key-list dd{margin:0}
 .playbook{display:grid;gap:12px;padding:18px 0 28px;border-top:1px solid var(--line)}
+.more{border:0;padding:0}.more summary{font:600 15px/1.4 Figtree,sans-serif;padding-block:10px}
+.based a{font-weight:400}
 .up{display:inline-block;padding-block:12px;color:inherit;font-size:15px;text-underline-offset:3px}
 .note{padding-block:28px 48px}
 .how{padding-block:8px 44px;display:grid;gap:20px}
