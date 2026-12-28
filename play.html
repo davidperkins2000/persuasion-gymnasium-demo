@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Persuasion Gymnasium</title>
+<meta name="description" content="Playable sales conversations. Choose your replies, win the client, and see what decided it.">
+<meta property="og:title" content="Persuasion Gymnasium">
+<meta property="og:description" content="Four buyers, four personalities. Can you win them over?">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<main id="brief">
+ <div class="scene"><a class="brand" href="index.html">Persuasion Gymnasium</a></div>
+ <div class="panel">
+  <h1 id="b-title"></h1>
+  <p id="b-text"></p>
+  <p><strong id="b-goal"></strong></p>
+  <dl class="terms" id="b-terms"></dl>
+  <p id="b-rule"></p>
+  <div><h3 id="b-foldername"></h3><ul class="folder" id="b-folder"></ul></div>
+  <button class="go" id="start"></button>
+  <div class="row"><a class="toggle" href="index.html">Choose another buyer</a><span class="small" id="b-demo"></span></div>
+ </div>
+</main>
+
+<main id="call" hidden>
+ <div class="scene"><a class="brand" href="index.html">Persuasion Gymnasium</a></div>
+ <div class="panel">
+  <div><div class="row small" style="margin-bottom:6px"><span id="count"></span><button class="toggle" id="mindbtn" aria-expanded="false"></button></div><div class="steps" id="steps" aria-hidden="true"></div></div>
+  <div class="mind" id="mind" hidden></div>
+  <p class="you" id="you"></p>
+  <div class="bubble" id="bubble" aria-live="polite"></div>
+  <div class="opts" id="opts"></div>
+  <button class="go" id="todebrief" hidden>See how you went</button>
+  <dl class="terms" id="c-terms"></dl>
+ </div>
+</main>
+
+<main id="debrief" hidden></main>
+
+<script src="engine.js"></script>
+<script src="script.js"></script>
+<script src="calls/list.js"></script>
+<script src="cast.js"></script>
+<script src="player.js"></script>
+</body>
+</html>
