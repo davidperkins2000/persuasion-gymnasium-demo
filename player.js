@@ -3,7 +3,7 @@
 (function () {
   const asked = new URLSearchParams(location.search).get('call'), id = (CALLS.find(c => c.id === asked) || {}).id;
   if (!id) return location.replace('index.html');
-  const tag = document.createElement('script'); tag.src = `calls/${id}.js`; tag.onload = () => play(SIM); document.body.append(tag);
+  const tag = document.createElement('script'); tag.src = `calls/${id}.js${new URL(document.querySelector('script[src*="player.js"]').src).search}`; tag.onload = () => play(SIM); document.body.append(tag);
 })();
 
 function play(SIM) {
