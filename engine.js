@@ -49,13 +49,13 @@
     }
     situation0() {
       const O = (move, topic = null, q = 'fair', fee = null, term = null) => ({ move, topic, q, fee, term });
-      // Every move has to fit what the buyer has just said. A lower fee is only on offer once price has come up.
-      const s = this, P = s.P, c = P['want.concern.topic'], money = c === 'price', cheaper = () => O('discount', null, 'fair', s.cut()), quote = () => O('quote', null, 'fair', P['deal.opening'], P['deal.concern_term']), f = s.focus(), R = (name, focus, ...options) => ({ name, focus, options });
+      // Every move has to fit what the buyer has just said. A lower fee is only on offer once a fee has been named and the buyer then objects to it or compares it.
+      const s = this, P = s.P, c = P['want.concern.topic'], cheaper = () => O('discount', null, 'fair', s.cut()), quote = () => O('quote', null, 'fair', P['deal.opening'], P['deal.concern_term']), f = s.focus(), R = (name, focus, ...options) => ({ name, focus, options });
       if (s.t === s.surpriseAt && !s.surprised) {
         const tp = P['event.topic'], ch = P['event.change']; s.surprised = true;
         if (tp === 'patience') s.patience += ch; else if (tp === 'urgency') s.urgency = clamp(s.urgency + ch); else s.S[tp] = clamp(s.S[tp] + ch, 5);
         if (tp === 'price') s.hit -= ch;
-        return R('complication', f, O('acknowledge', null, 'good'), O('proof', s.K.includes(tp) ? tp : f), tp === 'price' ? cheaper() : O('claim', s.K.includes(tp) ? tp : c), O('push'));
+        return R('complication', f, O('acknowledge', null, 'good'), O('proof', s.K.includes(tp) ? tp : f), tp === 'price' && s.fee !== null ? cheaper() : O('claim', s.K.includes(tp) ? tp : c), O('push'));
       }
       if (s.convinced(s.order)) {
         if (!s.urgent(s.order)) return R('no_hurry', f, O('consequence', null, 'good'), O('deadline'), O('proof', f), O('push'));
@@ -66,10 +66,10 @@
         const starts = s.t === 1 ? P['buyer.starts_at'] || 'connect' : null;
         if (starts === 'agree') return R('asks_terms', f, quote(), O('ask'), O('claim', c), O('push'));
         if (starts === 'connect' || (!starts && f === 'trust')) return R('guarded', f, O('acknowledge', null, 'good'), O('ask'), O('claim', c), O('push'));
-        return R('hint', f, O('follow_up', null, 'good'), O('ask'), O('insight', c), money ? cheaper() : O('claim', c));
+        return R('hint', f, O('follow_up', null, 'good'), O('ask'), O('insight', c), O('claim', c));
       }
-      if (s.concern === 'revealed') return R('concern', f, O('proof', c, 'good'), O('acknowledge'), O('claim', c), money ? cheaper() : O('push'));
-      if (s.fee === null) return R('asks_terms', f, quote(), O('proof', 'price'), O('repeat'), cheaper());
+      if (s.concern === 'revealed') return R('concern', f, O('proof', c, 'good'), O('acknowledge'), O('claim', c), O('push'));
+      if (s.fee === null) return R('asks_terms', f, quote(), O('proof', 'price'), O('claim', 'price'), O('repeat'));
       if (s.fee > s.limit) return R('objects', f, O('trade', null, 'good', s.cut(), P['deal.trade_term']), O('acknowledge'), cheaper(), O('push'));
       const left = s.K.filter(k => (s.used['proof:' + k] || 0) < 2 && s.S[k] < 90), g = s.focus(left.length ? left : s.K);
       return R('unsettled', g, O('proof', g, 'good'), O('insight', g), O('close'), O('repeat'));
@@ -147,22 +147,33 @@
   }
 
   function chance(call, player, n, rand) { let w = 0; for (let i = 0; i < n; i++) w += call.clone(rand).finish(PLAYERS[player]) === 'win'; return 100 * w / n; }
+  const after = (call, o, n, rand) => { const c = call.clone(rand), e = c.step(o); return e ? 100 * (c.result(e.end) === 'win') : chance(c, 'average', n, rand); };
+  // The reply to show as the solution, judged from where this call has got to. The first option answers what the buyer just said, so it wins
+  // unless another reply gives a clearly better chance. A call that is slipping away allows less slack. A plain discount is never the solution:
+  // it can help to win, but it gives money away for nothing.
+  function solve(call, options, rand, n = 400) { const v = options.map(o => o.move === 'discount' ? 0 : after(call, o, n, rand)), top = Math.max(...v); return top - v[0] <= top / 10 ? 0 : v.indexOf(top); }
+  // Points for the help a player took. help[t] is { hint, solution } for exchange t + 1; solution is the reply shown.
+  function helpCost(P, help) {
+    const solutions = help.filter(h => h && h.solution !== undefined).length, hints = help.filter(h => h && h.hint && h.solution === undefined).length;
+    return { hints, solutions, hintPoints: hints * P['review.hint_cost'], solutionPoints: solutions * P['review.solution_cost'] };
+  }
   // Replay a finished call and judge every choice by what it did to the chance of winning.
-  function debrief(P, seed, picks, n = 400) {
+  // Following the solution never counts as a mistake. Help costs points, but can't turn a win into a loss.
+  function debrief(P, seed, picks, help = [], n = 400) {
     const call = new Call(P, rng(seed)), roll = rng(seed + 1), rows = []; let end = null, before = chance(call, 'average', n * 2, roll); const start = before;
     for (const i of picks) {
       const t = call.t, sit = call.situation();
-      const values = sit.options.map(o => { const c = call.clone(roll), e = c.step(o); return e ? 100 * (c.result(e.end) === 'win') : chance(c, 'average', n, roll); });
+      const values = sit.options.map(o => after(call, o, n, roll));
       end = call.step(sit.options[i]);
-      const skilled = end ? 100 * (call.result(end.end) === 'win') : chance(call, 'skilled', 150, roll), best = values.indexOf(Math.max(...values)), after = values[i];
-      rows.push({ t, sit: sit.name, focus: sit.focus, option: sit.options[i], options: sit.options, pick: i, best, values, before, after, skilled, gain: after - before, regret: values[best] - after, edge: after - values.reduce((a, b) => a + b) / values.length });
-      before = after;
+      const skilled = end ? 100 * (call.result(end.end) === 'win') : chance(call, 'skilled', 150, roll), followed = help[t - 1] && help[t - 1].solution === i, best = followed ? i : values.indexOf(Math.max(...values)), now = values[i];
+      rows.push({ t, sit: sit.name, focus: sit.focus, option: sit.options[i], options: sit.options, pick: i, best, values, help: help[t - 1] || null, before, after: now, skilled, gain: now - before, regret: values[best] - now, edge: now - values.reduce((a, b) => a + b) / values.length });
+      before = now;
     }
-    const result = call.result(end.end), won = result === 'win', score = call.grade(result, rows.reduce((a, r) => a + r.regret, 0) / rows.length), good = rows.filter(r => r.regret <= 5 && r.edge > 0), missteps = rows.filter(r => r.regret >= P['review.misstep']);
+    const result = call.result(end.end), won = result === 'win', played = call.grade(result, rows.reduce((a, r) => a + r.regret, 0) / rows.length), cost = helpCost(P, help), score = Math.max(won ? P['review.floor_score'] : 0, played - cost.hintPoints - cost.solutionPoints), good = rows.filter(r => r.regret <= 5 && r.edge > 0), missteps = rows.filter(r => r.regret >= P['review.misstep']);
     const top = (a, f) => a.reduce((m, r) => !m || f(r) > f(m) ? r : m, null);
     let lost = null; if (!won) for (let k = rows.length - 1; k >= 0 && rows[k].skilled < P['review.lost_below']; k--) lost = rows[k];
-    return { call, end, result, won, score, start, rows, good, missteps, turning: won ? top(good, r => r.gain) : null, lost, worst: top(missteps, r => r.regret) };
+    return { call, end, result, won, score, played, cost, start, rows, good, missteps, turning: won ? top(good, r => r.gain) : null, lost, worst: top(missteps, r => r.regret) };
   }
-  const api = { PLAYERS, Call, rng, chance, debrief };
+  const api = { PLAYERS, Call, rng, chance, solve, debrief };
   if (typeof module !== 'undefined') module.exports = api; else root.Engine = api;
 })(this);

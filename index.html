@@ -10,7 +10,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800&family=Figtree:wght@400;600&display=swap">
-<link rel="stylesheet" href="theme.css?v=1cbfcb96e1">
+<link rel="stylesheet" href="theme.css?v=e9728a890c">
 </head>
 <body>
 <header class="pitch">
@@ -55,9 +55,9 @@
   <p class="small">The principles come from published research and long sales practice. This is a demo: the buyers, the agencies and all the figures are made up, and your results are kept only in this browser. Nothing is sent to us.</p>
  </section>
 </main>
-<script src="calls/list.js?v=1cbfcb96e1"></script>
-<script src="cast.js?v=1cbfcb96e1"></script>
-<script src="record.js?v=1cbfcb96e1"></script>
+<script src="calls/list.js?v=e9728a890c"></script>
+<script src="cast.js?v=e9728a890c"></script>
+<script src="record.js?v=e9728a890c"></script>
 <script>
 {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), $ = document.getElementById('cast');
@@ -71,8 +71,8 @@
   // The player's own results, once there are some.
   const results = () => {
     const all = Record.total(), box = document.getElementById('record'); box.hidden = !all.calls;
-    box.innerHTML = all.calls ? `<p><strong>Your record: ${Record.count(all)}</strong>Average score ${all.average} out of 100. Kept only in this browser.</p><button class="toggle" id="clear">Reset</button>` : '';
-    for (const p of document.querySelectorAll('.mine')) { const r = Record.of(p.dataset.id); p.hidden = !r.calls; p.textContent = r.calls ? `${Record.count(r)}. Average ${r.average}` : ''; }
+    box.innerHTML = all.calls ? `<p><strong>Your record: ${Record.count(all)}</strong>${Record.average(all)}${all.average === null ? '' : ' out of 100'}. ${all.helped ? Record.help(all) + '. ' : ''}Kept only in this browser.</p><button class="toggle" id="clear">Reset</button>` : '';
+    for (const p of document.querySelectorAll('.mine')) { const r = Record.of(p.dataset.id); p.hidden = !r.calls; p.textContent = r.calls ? `${Record.count(r)}. ${r.average === null ? 'Played with help' : `Average ${r.average}`}` : ''; }
   };
   results(); addEventListener('pageshow', results);
   document.getElementById('record').addEventListener('click', e => { if (e.target.id === 'clear' && confirm('Reset your record? This clears every win, loss and score.')) { Record.clear(); results(); } });

@@ -27,7 +27,7 @@
       if (own) p = own.says;
       else if (sit.name === 'concern') p = this.next('concern', S.concernLines);
       else if (sit.name === 'asks_terms') p = this.next('asks', S.asksTerms);
-      else if (sit.name === 'objects') p = this.next('objects', S.objects);
+      else if (sit.name === 'objects') { p = this.next('objects', S.objects); this.objection = S.objects.indexOf(p); }
       else if (sit.name === 'complication') p = S.complicationLine;
       else if (sit.name === 'ready') p = this.next('ready', S.readyLines);
       else if (sit.name === 'no_hurry') p = this.next('no_hurry', S.noHurry);
@@ -47,9 +47,9 @@
       const s = this.S.say, k = o.move, own = this.own && this.own[k];
       if (own) return own.map(t => this.fill(t, o.fee)).concat(own[0]);
       if (k === 'discount') {
-        const d = s.discountText, r = s.discount[Object.keys(this.said).filter(x => x.startsWith('discount')).length % s.discount.length][1];
-        const text = sit.name === 'complication' ? d.complication : sit.name === 'concern' && d.concern ? this.next('d0', d.concern) : call.fee === null ? this.next('d1', d.first) : this.next('d2', d.next);
-        return [this.fill(text, o.fee), r];
+        // A lower offer answers the objection it follows. Once that answer is used, any of the spare ones will do.
+        const d = s.discount, first = sit.name === 'complication' ? d.complication[0] : d.objects[this.objection], l = this.said[first[0]] ? this.line('discount', d.more) : first;
+        return [this.fill(l[0], o.fee), l[1], l[0]];
       }
       let key = k, list = s[k];
       if (!Array.isArray(list)) { const sub = list[sit.name] ? sit.name : o.topic || sit.name; key += sub; list = list[sub];
@@ -64,7 +64,7 @@
     }
     // The buyer's answer to the reply just given, after the engine has applied it.
     answer(call, o, line) {
-      const S = this.S, l = call.last; this.said[(o.move === 'discount' ? 'discount' : '') + (line[2] || line[0])] = 1;
+      const S = this.S, l = call.last; this.said[line[2] || line[0]] = 1;
       let a = line[1];
       if (l.changed === 'revealed') a = S.reveal;
       else if (l.move === 'failed_close') a = S.failedClose[this.failed++ % S.failedClose.length];
