@@ -11,7 +11,7 @@
   class Script {
     constructor(P, S, unit, rand) {
       const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-      this.P = P; this.S = S; this.fill = filler(P, S, unit); this.hints = mix(S.hints); this.asks = mix(S.say.ask);
+      this.P = P; this.S = S; this.fill = filler(P, S, unit); this.hints = mix(S.hints);
       this.n = {}; this.hint = 0; this.said = {}; this.tired = 0; this.failed = 0;
     }
     next(key, list) { const i = this.n[key] = (this.n[key] ?? -1) + 1; return list[i % list.length]; }
@@ -22,9 +22,9 @@
     }
     prompt(call, sit) {
       const S = this.S; let p;
-      if (call.t === 1) p = S.opening;
-      else if (sit.name === 'guarded') p = this.next('guarded', S.guarded);
-      else if (sit.name === 'hint') { this.hintNow = this.hints[this.hint++ % this.hints.length]; p = this.hintNow[0]; }
+      // The opening, guarded lines and hints each carry their own replies, written to answer that line.
+      const own = this.own = call.t === 1 ? S.opening : sit.name === 'guarded' ? this.next('guarded', S.guarded) : sit.name === 'hint' ? this.hints[this.hint++ % this.hints.length] : null;
+      if (own) p = own.says;
       else if (sit.name === 'concern') p = this.next('concern', S.concernLines);
       else if (sit.name === 'asks_terms') p = this.next('asks', S.asksTerms);
       else if (sit.name === 'objects') p = this.next('objects', S.objects);
@@ -42,27 +42,29 @@
       if (call.t === this.P['length.max']) p += ' ' + S.lastCall;
       return this.fill(p, call.fee);
     }
-    // Returns [what the player says, how the buyer answers].
+    // Returns [what the player says, how the buyer answers, the line as written].
     option(call, sit, o) {
-      const s = this.S.say, k = o.move;
-      if (k === 'follow_up') return [this.hintNow[1], this.hintNow[2]];
+      const s = this.S.say, k = o.move, own = this.own && this.own[k];
+      if (own) return own.map(t => this.fill(t, o.fee)).concat(own[0]);
       if (k === 'discount') {
         const d = s.discountText, r = s.discount[Object.keys(this.said).filter(x => x.startsWith('discount')).length % s.discount.length][1];
-        const text = sit.name === 'complication' ? d.complication : call.fee === null ? this.next('d1', d.first) : this.next('d2', d.next);
+        const text = sit.name === 'complication' ? d.complication : sit.name === 'concern' && d.concern ? this.next('d0', d.concern) : call.fee === null ? this.next('d1', d.first) : this.next('d2', d.next);
         return [this.fill(text, o.fee), r];
       }
-      let key = k, list = k === 'ask' ? this.asks : s[k];
-      if (k === 'insight' && sit.name === 'hint') { key = 'insightHint'; list = s.insightHint; }
-      else if (!Array.isArray(list)) { const sub = o.topic || sit.name; key += sub; list = list[sub]; }
+      let key = k, list = s[k];
+      if (!Array.isArray(list)) { const sub = list[sit.name] ? sit.name : o.topic || sit.name; key += sub; list = list[sub];
+        if (!Array.isArray(list)) { key += sit.focus; list = list[sit.focus]; } }
       const paired = sit.name === 'unsettled' && (k === 'proof' || k === 'insight') && list[this.pair];
       const l = paired && !this.said[paired[0]] ? paired
         : k === 'proof' ? list.find(x => !this.said[x[0]]) || list[0]
         : this.line(key, list);
-      return [this.fill(l[0], o.fee), l[1]];
+      // Extra evidence needs a lead-in when the buyer hasn't asked for it.
+      const lead = k === 'proof' && s.lead[sit.name] && (sit.name !== 'complication' || o.topic !== this.P['event.topic']) ? this.next('lead', s.lead[sit.name]) : '';
+      return [lead + this.fill(l[0], o.fee), l[1], l[0]];
     }
     // The buyer's answer to the reply just given, after the engine has applied it.
     answer(call, o, line) {
-      const S = this.S, l = call.last; this.said[(o.move === 'discount' ? 'discount' : '') + line[0]] = 1;
+      const S = this.S, l = call.last; this.said[(o.move === 'discount' ? 'discount' : '') + (line[2] || line[0])] = 1;
       let a = line[1];
       if (l.changed === 'revealed') a = S.reveal;
       else if (l.move === 'failed_close') a = S.failedClose[this.failed++ % S.failedClose.length];

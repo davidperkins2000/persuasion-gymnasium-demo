@@ -18,7 +18,6 @@
  <div class="lead">
   <h1>Train the instincts that win the yes.</h1>
   <p>Persuasion Gymnasium is a sales training platform. Sharpen your skills by practising the timeless rules of persuasion on buyers who push back.</p>
-  <a class="cta" href="#cast">Choose your buyer</a>
  </div>
  <div class="gains">
   <h2>Build muscle memory for</h2>
@@ -31,7 +30,10 @@
  </div>
 </header>
 <main>
- <section class="cast" id="cast" aria-label="Choose your buyer"></section>
+ <section id="choose" aria-labelledby="choose-title">
+  <h2 class="bar" id="choose-title">Choose your buyer</h2>
+  <div class="cast" id="cast"></div>
+ </section>
  <section class="behind">
   <h2>What’s behind each conversation</h2>
   <p class="intro">Every scenario is custom-built to work different persuasion muscles. The principles come from published research and long sales practice, and each buyer makes you use them under pressure.</p>
@@ -42,7 +44,12 @@
   <div><h3>Choose what to say</h3><p>Four replies at each step, and up to a dozen exchanges to get your yes.</p></div>
   <div><h3>Watch it land</h3><p>The buyer’s face, words and patience change with every choice you make.</p></div>
   <div><h3>See what decided it</h3><p>Get your turning point, your missteps and the stronger replies. Then go again.</p></div>
-  <p class="end"><a class="cta" href="#cast">Choose your buyer</a><span class="small">Demo. The buyers, the agencies and all the figures are made up. Nothing you do here is saved or sent.</span></p>
+ </section>
+ <section class="last">
+  <h2>Ready for your first call?</h2>
+  <p>Tom’s the easy one. Well, the friendly one.</p>
+  <a class="cta" id="first">Start with Tom</a>
+  <p class="small">Demo. The buyers, the agencies and all the figures are made up. Nothing you do here is saved or sent.</p>
  </section>
 </main>
 <script src="calls/list.js"></script>
@@ -51,9 +58,10 @@
 {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), $ = document.getElementById('cast');
   $.innerHTML = CALLS.map(c => { const a = Cast.cast[c.id];
-    return `<a class="pick" href="play.html?call=${c.id}" style="--c:${a.colour}">${Cast.drawing(a, '44 84 520 516', 'xMidYMin slice', false, a.front)}<div class="card"><h2>${esc(c.buyer)}</h2><p class="who-line">${esc(c.teaser.who)}</p><p>${esc(c.teaser.line)}</p><div class="dots" role="img" aria-label="Difficulty ${c.level} of 5"><span>Difficulty</span>${[1, 2, 3, 4, 5].map(i => `<i class="${i <= c.level ? 'on' : ''}"></i>`).join('')}</div></div></a>`; }).join('');
+    return `<a class="pick" href="play.html?call=${c.id}" style="--c:${a.colour}">${Cast.drawing(a, '44 84 520 516', 'xMidYMin slice', false, a.front)}<div class="card"><h2>${esc(c.buyer)}</h2><p class="who-line">${esc(c.teaser.who)}</p><p>${esc(c.teaser.line)}</p><div class="dots" role="img" aria-label="Difficulty ${c.level} of 5"><span>Difficulty</span>${[1, 2, 3, 4, 5].map(i => `<i class="${i <= c.level ? 'on' : ''}"></i>`).join('')}</div></div><span class="play">Play ${esc(c.buyer)}</span></a>`; }).join('');
   document.getElementById('behind').innerHTML = CALLS.map(c => { const a = Cast.cast[c.id];
-    return `<article style="--c:${a.colour}"><div class="pic" aria-hidden="true">${Cast.drawing(a, '150 100 302 302', 'xMidYMin slice', false, a.front)}</div><div><h3>${esc(c.buyer)}</h3><p>${esc(a.behind)}</p></div><ul>${c.teaches.map(t => `<li>${esc(t)}</li>`).join('')}</ul><a class="toggle" href="play.html?call=${c.id}">Take on ${esc(c.buyer)}</a></article>`; }).join('');
+    return `<article style="--c:${a.colour}"><div class="pic" aria-hidden="true">${Cast.drawing(a, '150 100 302 302', 'xMidYMin slice', false, a.front)}</div><div><h3>${esc(c.buyer)}</h3><p>${esc(a.behind)}</p><a class="play" href="play.html?call=${c.id}">Play ${esc(c.buyer)}</a></div><ul>${c.teaches.map(t => `<li>${esc(t)}</li>`).join('')}</ul></article>`; }).join('');
+  document.getElementById('first').href = `play.html?call=${CALLS[0].id}`;
   // A buyer looks up when you point at them.
   for (const el of $.children) { const f = el.querySelector('.face'), set = m => () => f.setAttribute('class', 'face ' + m); for (const e of ['mouseenter', 'focus']) el.addEventListener(e, set('warm')); for (const e of ['mouseleave', 'blur']) el.addEventListener(e, set(Cast.cast[CALLS[[...$.children].indexOf(el)].id].front || 'guarded')); }
 }

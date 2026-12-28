@@ -42,17 +42,19 @@
     // The current situation and the moves on offer, best first. The page shuffles them.
     situation() {
       const P = this.P, r = this.situation0(), floor = P['deal.floor'];
-      r.options = r.options.map(o => o.fee !== null && ((P['deal.floor_mode'] === 'block' && o.fee < floor) || (o.move !== 'quote' && this.cuts >= P['deal.max_concessions'])) ? { move: 'ask', topic: null, q: 'fair', fee: null, term: null } : o).slice(0, P['reply.choices']);
+      // A lower offer that isn't allowed becomes another reply about the price.
+      r.options = r.options.map(o => o.fee !== null && ((P['deal.floor_mode'] === 'block' && o.fee < floor) || (o.move !== 'quote' && this.cuts >= P['deal.max_concessions'])) ? { move: o.move === 'trade' ? 'insight' : 'claim', topic: 'price', q: 'fair', fee: null, term: null } : o).slice(0, P['reply.choices']);
       return r;
     }
     situation0() {
       const O = (move, topic = null, q = 'fair', fee = null, term = null) => ({ move, topic, q, fee, term });
-      const s = this, P = s.P, c = P['want.concern.topic'], f = s.focus(), R = (name, focus, ...options) => ({ name, focus, options });
+      // Every move has to fit what the buyer has just said. A lower fee is only on offer once price has come up.
+      const s = this, P = s.P, c = P['want.concern.topic'], money = c === 'price', cheaper = () => O('discount', null, 'fair', s.cut()), f = s.focus(), R = (name, focus, ...options) => ({ name, focus, options });
       if (s.t === s.surpriseAt && !s.surprised) {
         const tp = P['event.topic'], ch = P['event.change']; s.surprised = true;
         if (tp === 'patience') s.patience += ch; else if (tp === 'urgency') s.urgency = clamp(s.urgency + ch); else s.S[tp] = clamp(s.S[tp] + ch, 5);
         if (tp === 'price') s.hit -= ch;
-        return R('complication', f, O('acknowledge', null, 'good'), O('proof', s.K.includes(tp) ? tp : f), O('discount', null, 'fair', s.cut()), O('push'));
+        return R('complication', f, O('acknowledge', null, 'good'), O('proof', s.K.includes(tp) ? tp : f), tp === 'price' ? cheaper() : O('claim', s.K.includes(tp) ? tp : c), O('push'));
       }
       if (s.convinced(s.order)) {
         if (!s.urgent(s.order)) return R('no_hurry', f, O('consequence', null, 'good'), O('deadline'), O('proof', f), O('push'));
@@ -60,11 +62,11 @@
       }
       if (s.concern === 'hidden') {
         if (f === 'trust' || s.t === 1) return R('guarded', f, O('acknowledge', null, 'good'), O('ask'), O('claim', c), O('push'));
-        return R('hint', f, O('follow_up', null, 'good'), O('ask'), O('insight', 'price'), O('discount', null, 'fair', s.cut()));
+        return R('hint', f, O('follow_up', null, 'good'), O('ask'), O('insight', c), money ? cheaper() : O('claim', c));
       }
-      if (s.concern === 'revealed') return R('concern', f, O('proof', c, 'good'), O('acknowledge'), O('claim', c), O('discount', null, 'fair', s.cut()));
-      if (s.fee === null) return R('asks_terms', f, O('quote', null, 'fair', P['deal.opening'], P['deal.concern_term']), O('proof', f), O('repeat'), O('discount', null, 'fair', s.cut()));
-      if (s.fee > s.limit) return R('objects', f, O('trade', null, 'good', s.cut(), P['deal.trade_term']), O('acknowledge'), O('discount', null, 'fair', s.cut()), O('push'));
+      if (s.concern === 'revealed') return R('concern', f, O('proof', c, 'good'), O('acknowledge'), O('claim', c), money ? cheaper() : O('push'));
+      if (s.fee === null) return R('asks_terms', f, O('quote', null, 'fair', P['deal.opening'], P['deal.concern_term']), O('proof', 'price'), O('repeat'), cheaper());
+      if (s.fee > s.limit) return R('objects', f, O('trade', null, 'good', s.cut(), P['deal.trade_term']), O('acknowledge'), cheaper(), O('push'));
       const left = s.K.filter(k => (s.used['proof:' + k] || 0) < 2 && s.S[k] < 90), g = s.focus(left.length ? left : s.K);
       return R('unsettled', g, O('proof', g, 'good'), O('insight', g), O('close'), O('repeat'));
     }
