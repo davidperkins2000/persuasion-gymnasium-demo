@@ -1,4 +1,5 @@
 // How each simulation looks: its colour, its background and its buyer's drawing. Nothing here affects play.
+// behind is the front page's line on the persuasion principles at work.
 // To restyle a buyer, edit this file. To restyle the whole site, edit theme.css.
 // front is the expression on the front page, if it isn't guarded.
 // Drawings are 600 by 600 with the face near (301, 250). Parts marked data-f show only for the expressions they name.
@@ -12,6 +13,7 @@
   const cast = {
     'tom-followup': {
       colour: '#6fcfa8', front: 'warm', alt: 'Tom, on the phone in a family kitchen',
+      behind: 'He agrees with everything and decides nothing. Follow his hints, let him see what waiting costs, and leave with a day in the diary.',
       room: `<rect width="600" height="600" fill="#6fcfa8"/><path d="M0 0h600v150H0z" fill="#84dab7"/>
 <path d="M0 150h600v8H0z" fill="#4fae88"/><path d="M20 0h170v132H20zM400 0h90v132h-90zM498 0h102v132H498z" fill="#fff4dc"/><path d="M100 0h6v132h-6z" fill="#e5d5b2"/><circle cx="90" cy="112" r="5" fill="#c08a3a"/><circle cx="116" cy="112" r="5" fill="#c08a3a"/><circle cx="478" cy="112" r="5" fill="#c08a3a"/><circle cx="512" cy="112" r="5" fill="#c08a3a"/>
 <path d="M22 196h152v320H22z" fill="#f4f7f8"/><path d="M22 300h152v7H22z" fill="#c3d0d4"/><path d="M150 226h9v52h-9zM150 330h9v76h-9z" fill="#97a8ae"/>
@@ -31,6 +33,7 @@ ${features({ brow: '#7c4720', nose: '#b87a55', lip: '#8a3b36', width: 6 })}
     },
     'claire-enquiry': {
       colour: '#8cc4f2', alt: 'Claire, on the phone among moving boxes, holding a long list',
+      behind: 'She’s worried, and pressure makes it worse. Name the feeling, and give her a fix for every fear.',
       room: `<rect width="600" height="600" fill="#8cc4f2"/><path d="M330 0h270v600H480z" fill="#a3d1f7"/>
 <path d="M26 70h150v190H26z" fill="#fff"/><path d="M38 82h126v166H38z" fill="#ffe9b0"/><path d="M38 200q34-34 62-10t64-14v72H38z" fill="#f0a05c"/><circle cx="126" cy="122" r="18" fill="#fff"/><path d="M98 82h7v166h-7z" fill="#fff"/>
 <path d="M432 96h144v12H432z" fill="#fff"/><path d="M448 56h22v40h-22z" fill="#ef4130"/><path d="M474 48h16v48h-16z" fill="#2b1238"/><path d="M494 60h20v36h-20z" fill="#ffcf33"/><path d="M536 70h28l-5 26h-18z" fill="#fff6e6"/><path d="M550 70q-22-10-20-30 20 4 20 26 4-28 24-28-2 22-24 32z" fill="#3f9a72"/>
@@ -52,6 +55,7 @@ ${features({ brow: '#8a3419', nose: '#cf8d6f', lip: '#a83e44', width: 4, wary: '
     },
     'priya-appraisal': {
       colour: '#ffcf33', alt: 'Priya, standing in an empty rental unit with a folder',
+      behind: 'She has heard it all before. Show her you listened, put evidence in her hands, and give your price with a reason.',
       room: `<rect width="600" height="600" fill="#ffcf33"/><path d="M0 0h600v600H470L330 0z" fill="#ffd95e"/>
 <g><rect x="22" y="104" width="196" height="256" rx="4" fill="#fff"/><rect x="34" y="116" width="172" height="232" fill="#8fd6ee"/>
 <path d="M34 268q40-26 86-10t86-8v98H34z" fill="#5fb58a"/><path d="M98 348V196h108v152z" fill="#d9583f"/><path d="M98 196h108v14H98z" fill="#a93c2b"/>
@@ -78,6 +82,7 @@ ${features({ brow: '#8a3419', nose: '#cf8d6f', lip: '#a83e44', width: 4, wary: '
     },
     'geoff-appraisal': {
       colour: '#ff9466', alt: 'Geoff, at the front gate with a statement and a calculator',
+      behind: 'He wants to know the price in the first minute. Hold your nerve, compare it fairly, and get something back for anything you give.',
       room: `<rect width="600" height="600" fill="#ff9466"/><path d="M0 0h600v110H0z" fill="#ffb08a"/><circle cx="60" cy="66" r="34" fill="#fff0c9"/>
 <path d="M330 150L470 40l160 110z" fill="#7d2f2a"/><path d="M350 150h260v300H350z" fill="#fff1df"/><path d="M350 150h260v12H350z" fill="#e2c9ae"/><path d="M540 20h30v66h-30z" fill="#a8453c"/><path d="M400 196h74v84h-74z" fill="#fff"/><path d="M408 204h58v68h-58z" fill="#7cc3e0"/><path d="M434 204h6v68h-6z" fill="#fff"/><path d="M500 196h70v210h-70z" fill="#2f7a78"/><circle cx="558" cy="308" r="5" fill="#ffcf33"/>
 <path d="M340 146l60 22-3 8-62-20z" fill="#8d8f98"/>
@@ -97,6 +102,27 @@ ${features({ brow: '#a39ba8', nose: '#bd7d62', lip: '#8a3b36', width: 9, wary: '
 <path d="M264 294q10-20 38-14 28-6 38 14-18 6-38-2-20 8-38 2z" fill="#f3f0f4"/><path d="M302 280q28-6 38 14-18 6-38-2z" fill="#ddd8e0"/>
 <g><path d="M368 440h64v74h-64z" fill="#2b1238"/><path d="M376 448h48v16h-48z" fill="#bfe3c4"/><g fill="#fff"><path d="M376 472h12v9h-12zM394 472h12v9h-12zM376 486h12v9h-12zM394 486h12v9h-12z"/></g><path d="M412 472h12v23h-12z" fill="#ef4130"/><path d="M360 492h82v66q-40 22-82 0z" fill="#35639a"/><path d="M360 492h82v8h-82z" fill="#5b8dc7"/></g>
 <g><path d="M158 440l122-12 16 134-122 14z" fill="#fff"/><path d="M174 460l60-6M176 480l84-8M178 498l84-8M180 516l84-8" stroke="#a99bb3" stroke-width="5" stroke-linecap="round"/><path d="M182 538l84-8" stroke="#ef4130" stroke-width="7" stroke-linecap="round"/><ellipse cx="248" cy="533" rx="30" ry="14" fill="none" stroke="#ef4130" stroke-width="4"/><path d="M150 530q34-18 58 0 8 20-12 28-34 8-46-28z" fill="#f2bfa4"/><path d="M118 600q4-62 42-68l32 38-16 30z" fill="#3f73b0"/></g>`
+    },
+    'grant-coldcall': {
+      colour: '#bba2f7', alt: 'Grant, outside an office tower, checking the time with an earphone in',
+      behind: 'He has heard every promise, so more promises make it worse. Stop early, let clients like him vouch for you, and ask the moment he’s ready.',
+      room: `<rect width="600" height="600" fill="#bba2f7"/><path d="M0 0h600v180H0z" fill="#cbb8fb"/>
+<path d="M0 210h70v300H0zM500 150h100v360H500z" fill="#9b7fe0"/><path d="M16 60h170v450H16z" fill="#4b3a8c"/><path d="M400 100h110v410H400z" fill="#5d49a6"/>
+<g fill="#ffe28a"><path d="M36 86h30v26H36zM86 86h30v26H86zM136 134h30v26h-30zM36 134h30v26H36zM86 182h30v26H86zM136 230h30v26h-30zM36 278h30v26H36zM86 278h30v26H86zM136 326h30v26h-30zM36 374h30v26H36zM418 124h24v22h-24zM468 166h24v22h-24zM418 208h24v22h-24zM468 250h24v22h-24zM418 334h24v22h-24zM468 292h24v22h-24z"/></g>
+<g fill="#7a67c4"><path d="M136 86h30v26h-30zM86 134h30v26H86zM36 182h30v26H36zM136 182h30v26h-30zM36 230h30v26H36zM86 230h30v26H86zM136 278h30v26h-30zM36 326h30v26H36zM86 326h30v26H86zM86 374h30v26H86zM136 374h30v26h-30zM468 124h24v22h-24zM418 166h24v22h-24zM468 208h24v22h-24zM418 250h24v22h-24zM418 292h24v22h-24zM468 334h24v22h-24z"/></g>
+<path d="M0 500h600v100H0z" fill="#3a2b6e"/><path d="M0 500h600v9H0z" fill="#8f79d6"/>`,
+      person: `<path d="M270 306h62v78h-62z" fill="#b97f55"/><path d="M270 332q32 26 62 0v14q-30 28-62 4z" fill="#97613c"/>
+<path d="M134 600q-4-166 68-200l64-26q34 30 70 0l64 26q74 36 68 200z" fill="#24335c"/><path d="M336 374l64 26q74 36 68 200h-76q6-150-56-226z" fill="#1a2546"/>
+<path d="M262 380q40 44 80 0l10 8-50 150-50-150z" fill="#fff"/><path d="M262 380l40 36-20 26-32-56zM342 380l-40 36 20 26 32-56z" fill="#eef0f7"/>
+<path d="M250 384l52 154-34 10-56-110 28-6-14-30zM354 384l-52 154 34 10 56-110-28-6 14-30z" fill="#33467a"/>
+<path d="M386 470l34-8 2 24-32 4z" fill="#ff7a59"/>
+<path d="M242 242q-15 0-11 23t19 19zM360 242q15 0 11 23t-19 19z" fill="#b97f55"/>
+<path d="M245 230q0-66 56-66t56 66q2 60-16 82-18 22-40 22t-40-22q-18-22-16-82z" fill="#d49a6c"/><path d="M301 164q56 0 56 66 2 60-16 82-18 22-40 22 32-36 32-104 0-42-32-66z" fill="#c2885b"/>
+<path d="M241 244q-12-60 12-78 20-26 62-22 44 2 48 44 2 30-4 56-4-32-16-48-40 2-72-14-22 12-24 30z" fill="#1d1a22"/><path d="M262 160q34-18 74 2M258 172q40-18 88 4" fill="none" stroke="#45404f" stroke-width="4" stroke-linecap="round"/>
+<path d="M284 320q17 6 34 0" fill="none" stroke="#97613c" stroke-width="3" stroke-linecap="round"/>
+${features({ brow: '#1d1a22', nose: '#97613c', lip: '#7c2f2f', width: 7, wary: 'M265 230l23 1M316 222q13-7 24 3' })}
+<path d="M360 256q10-2 10 8t-8 10v20q-5 3-7-1v-30q0-6 5-7z" fill="#fff"/>
+<g><path d="M126 600q-2-90 60-112l70-26 18 48-66 34q-14 20-14 56z" fill="#24335c"/><path d="M186 488l70-26 18 48-66 34z" fill="#33467a"/><path d="M250 464l14-5 18 48-14 6z" fill="#fff"/><path d="M262 458q40-22 70-8 18 10 12 26-10 26-62 32z" fill="#d49a6c"/><path d="M308 462l34 4M306 476l34 4M302 490l28 2" stroke="#b97f55" stroke-width="4" stroke-linecap="round"/><path d="M264 455l14-5 19 50-15 5z" fill="#1d1a22"/><circle cx="281" cy="477" r="19" fill="#ffcf33"/><circle cx="281" cy="477" r="13" fill="#fff"/><path d="M281 468v9l7 4" fill="none" stroke="#1d1a22" stroke-width="3" stroke-linecap="round"/></g>`
     }
   };
 

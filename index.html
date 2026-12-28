@@ -3,30 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Persuasion Gymnasium</title>
-<meta name="description" content="Playable sales conversations. Choose your replies, win the client, and see what decided it.">
+<title>Persuasion Gymnasium | Sales training that builds instinct</title>
+<meta name="description" content="A sales training platform. Practise the timeless rules of persuasion on buyers who push back.">
 <meta property="og:title" content="Persuasion Gymnasium">
-<meta property="og:description" content="Four buyers, four personalities. Can you win them over?">
+<meta property="og:description" content="Train the instincts that win the yes.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800&family=Figtree:wght@400;600&display=swap">
 <link rel="stylesheet" href="theme.css">
 </head>
 <body>
-<div class="front">
- <header class="top">
-  <div class="name">Persuasion Gymnasium</div>
-  <h1>Who can you win over?</h1>
-  <p>Each buyer has a personality, a worry they won’t mention, and a limit to their patience. Pick one and talk them round.</p>
- </header>
- <main class="cast" id="cast"></main>
- <section class="how" aria-label="How it works">
-  <div><h3>Choose what to say</h3><p>You get four replies at each step and about a dozen exchanges to get a yes.</p></div>
-  <div><h3>Read the person</h3><p>What works on one buyer can sink you with the next. Watch their face, and listen for hints.</p></div>
-  <div><h3>See what decided it</h3><p>Afterwards you’ll see the turning point, your missteps and the stronger replies.</p></div>
-  <p class="small">Demo. The buyers, the agency and all the figures are made up. Nothing you do here is saved or sent.</p>
+<header class="pitch">
+ <div class="name">Persuasion Gymnasium</div>
+ <div class="lead">
+  <h1>Train the instincts that win the yes.</h1>
+  <p>Persuasion Gymnasium is a sales training platform. Sharpen your skills by practising the timeless rules of persuasion on buyers who push back.</p>
+  <a class="cta" href="#cast">Choose your buyer</a>
+ </div>
+ <div class="gains">
+  <h2>Build muscle memory for</h2>
+  <ul>
+   <li><strong>Reading the buyer.</strong> Catch the hint, and ask about it.</li>
+   <li><strong>Earning trust.</strong> Listen first, then prove it.</li>
+   <li><strong>Holding your price.</strong> Trade. Don’t give it away.</li>
+   <li><strong>Asking for the yes.</strong> Know the moment, and take it.</li>
+  </ul>
+ </div>
+</header>
+<main>
+ <section class="cast" id="cast" aria-label="Choose your buyer"></section>
+ <section class="behind">
+  <h2>What’s behind each conversation</h2>
+  <p class="intro">Every scenario is custom-built to work different persuasion muscles. The principles come from published research and long sales practice, and each buyer makes you use them under pressure.</p>
+  <div id="behind"></div>
  </section>
-</div>
+ <section class="how">
+  <h2>How a session works</h2>
+  <div><h3>Choose what to say</h3><p>Four replies at each step, and up to a dozen exchanges to get your yes.</p></div>
+  <div><h3>Watch it land</h3><p>The buyer’s face, words and patience change with every choice you make.</p></div>
+  <div><h3>See what decided it</h3><p>Get your turning point, your missteps and the stronger replies. Then go again.</p></div>
+  <p class="end"><a class="cta" href="#cast">Choose your buyer</a><span class="small">Demo. The buyers, the agencies and all the figures are made up. Nothing you do here is saved or sent.</span></p>
+ </section>
+</main>
 <script src="calls/list.js"></script>
 <script src="cast.js"></script>
 <script>
@@ -34,6 +52,8 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), $ = document.getElementById('cast');
   $.innerHTML = CALLS.map(c => { const a = Cast.cast[c.id];
     return `<a class="pick" href="play.html?call=${c.id}" style="--c:${a.colour}">${Cast.drawing(a, '44 84 520 516', 'xMidYMin slice', false, a.front)}<div class="card"><h2>${esc(c.buyer)}</h2><p class="who-line">${esc(c.teaser.who)}</p><p>${esc(c.teaser.line)}</p><div class="dots" role="img" aria-label="Difficulty ${c.level} of 5"><span>Difficulty</span>${[1, 2, 3, 4, 5].map(i => `<i class="${i <= c.level ? 'on' : ''}"></i>`).join('')}</div></div></a>`; }).join('');
+  document.getElementById('behind').innerHTML = CALLS.map(c => { const a = Cast.cast[c.id];
+    return `<article style="--c:${a.colour}"><div class="pic" aria-hidden="true">${Cast.drawing(a, '150 100 302 302', 'xMidYMin slice', false, a.front)}</div><div><h3>${esc(c.buyer)}</h3><p>${esc(a.behind)}</p></div><ul>${c.teaches.map(t => `<li>${esc(t)}</li>`).join('')}</ul><a class="toggle" href="play.html?call=${c.id}">Take on ${esc(c.buyer)}</a></article>`; }).join('');
   // A buyer looks up when you point at them.
   for (const el of $.children) { const f = el.querySelector('.face'), set = m => () => f.setAttribute('class', 'face ' + m); for (const e of ['mouseenter', 'focus']) el.addEventListener(e, set('warm')); for (const e of ['mouseleave', 'blur']) el.addEventListener(e, set(Cast.cast[CALLS[[...$.children].indexOf(el)].id].front || 'guarded')); }
 }

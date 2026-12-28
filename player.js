@@ -26,7 +26,7 @@ function play(SIM) {
   // Terms shown before and during the conversation. A next step has no agreed price, so it shows the usual one.
   const terms = rows => rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join(''), top3 = order ? [`Target ${price}`, pc(target)] : [`Usual ${price}`, pc(P['deal.opening'])];
   $('b-terms').innerHTML = terms([top3, ['Your minimum', pc(floor)], ['Difficulty', SIM.level + ' of 5']]);
-  $('b-rule').textContent = (order ? `Go below your minimum and you lose, even if ${name} says yes. ` : '') + `You have up to ${max} exchanges.`;
+  $('b-rule').textContent = (P['deal.floor_mode'] === 'allow' ? `Go below your minimum and you lose, even if ${name} says yes. ` : '') + `You have up to ${max} exchanges.`;
   $('b-demo').textContent = `Demo. ${name}, the agency and all the figures are made up.`; $('b-folder').innerHTML = S.folder.map(x => `<li>${esc(x)}</li>`).join('');
 
   let G = null, view = 'brief', busy = false, mindOn = false;
