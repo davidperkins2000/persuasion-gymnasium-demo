@@ -3,29 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Explore persuasion | Persuasion Gymnasium</title>
-<meta name="description" content="A plain guide to the ideas behind persuasion: what each one is, how and why it works, and where it comes from.">
-<meta property="og:title" content="Explore persuasion">
-<meta property="og:description" content="What each idea is, how and why it works, and where it comes from.">
+<title>Persuasion principles | Persuasion Gymnasium</title>
+<meta name="description" content="A plain guide to the principles of persuasion: what each one is, how and why it works, and where it comes from.">
+<meta property="og:title" content="Persuasion principles">
+<meta property="og:description" content="What each one is, how and why it works, and where it comes from.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800&family=Figtree:wght@400;600&display=swap">
-<link rel="stylesheet" href="theme.css?v=f096a46b69">
+<link rel="stylesheet" href="theme.css?v=1fa1234f44">
 </head>
 <body class="explore">
 <header class="pitch">
  <div class="name"><a href="index.html">Persuasion Gymnasium</a><a class="nav" href="index.html#choose">Call a buyer</a></div>
- <nav class="tabs" aria-label="Explore persuasion"><a href="explore.html" aria-current="page">Single ideas</a><a href="path.html">The path of a sale</a></nav>
- <div class="lead"><h1>Explore persuasion</h1><p>A guide to how persuasion works, one idea at a time.</p></div>
- <div class="search" hidden><label for="find">Find an idea by any name</label><input id="find" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Foot-in-the-door, Cialdini, SPIN"><div class="stages" role="group" aria-label="Show ideas for one stage of a sale"><span>Or by stage</span><button type="button" data-stage="connect" aria-pressed="false">Connect</button><button type="button" data-stage="understand" aria-pressed="false">Understand</button><button type="button" data-stage="show" aria-pressed="false">Show</button><button type="button" data-stage="agree" aria-pressed="false">Agree</button><button type="button" data-stage="decide" aria-pressed="false">Decide</button></div></div>
- <nav id="topics" aria-label="Topics"><ul class="topics"><li><a href="explore.html#group-1"><strong>Set the frame</strong><span>5 ideas</span></a></li>
-<li><a href="explore.html#group-2"><strong>Build the relationship</strong><span>7 ideas</span></a></li>
-<li><a href="explore.html#group-3"><strong>Understand the buyer</strong><span>7 ideas</span></a></li>
-<li><a href="explore.html#group-4"><strong>Remove doubt</strong><span>9 ideas</span></a></li>
-<li><a href="explore.html#group-5"><strong>Make the point land</strong><span>5 ideas</span></a></li>
-<li><a href="explore.html#group-6"><strong>Agree the terms</strong><span>6 ideas</span></a></li>
-<li><a href="explore.html#group-7"><strong>Help them decide</strong><span>9 ideas</span></a></li>
-<li><a href="explore.html#group-8"><strong>Know what not to do</strong><span>4 ideas</span></a></li></ul></nav>
+ <nav class="tabs" aria-label="Explore persuasion"><a href="explore.html" aria-current="page">Persuasion principles</a><a href="path.html">Persuasion progressions</a></nav>
+ <div class="lead"><h1>Persuasion principles</h1><p>A guide to how persuasion works, one principle at a time.</p></div>
+ <div class="search" hidden><label for="find">Find a principle by any name</label><input id="find" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Foot-in-the-door, Cialdini, SPIN"><div class="stages" role="group" aria-label="Show principles for one stage of a sale"><span>Or by stage</span><button type="button" data-stage="connect" aria-pressed="false">Connect</button><button type="button" data-stage="understand" aria-pressed="false">Understand</button><button type="button" data-stage="show" aria-pressed="false">Show</button><button type="button" data-stage="agree" aria-pressed="false">Agree</button><button type="button" data-stage="decide" aria-pressed="false">Decide</button></div></div>
+ <nav id="topics" aria-label="Topics"><ul class="topics"><li><a href="explore.html#group-1"><strong>Set the frame</strong><span>5 principles</span></a></li>
+<li><a href="explore.html#group-2"><strong>Build the relationship</strong><span>7 principles</span></a></li>
+<li><a href="explore.html#group-3"><strong>Understand the buyer</strong><span>7 principles</span></a></li>
+<li><a href="explore.html#group-4"><strong>Remove doubt</strong><span>9 principles</span></a></li>
+<li><a href="explore.html#group-5"><strong>Make the point land</strong><span>5 principles</span></a></li>
+<li><a href="explore.html#group-6"><strong>Agree the terms</strong><span>6 principles</span></a></li>
+<li><a href="explore.html#group-7"><strong>Help them decide</strong><span>9 principles</span></a></li>
+<li><a href="explore.html#group-8"><strong>Know what not to do</strong><span>4 principles</span></a></li></ul></nav>
 </header>
 <main>
 <p class="found" id="found" role="status" hidden></p>
@@ -368,7 +368,7 @@
     document.body.classList.toggle('searching', !!asked); found.hidden = !asked;
     const b = buttons.find(b => b.dataset.stage === stage), where = b ? ` at the ${b.textContent} stage` : '';
     for (const x of buttons) x.setAttribute('aria-pressed', x === b);
-    found.textContent = !typed ? `${n} ideas suit the ${b ? b.textContent : ''} stage` : n ? `${n} ${n === 1 ? 'idea matches' : 'ideas match'} “${box.value.trim()}”${where}` : `Nothing matches “${box.value.trim()}”${where}. Try one word, or another name for it.`;
+    found.textContent = !typed ? `${n} principles suit the ${b ? b.textContent : ''} stage` : n ? `${n} ${n === 1 ? 'principle matches' : 'principles match'} “${box.value.trim()}”${where}` : `Nothing matches “${box.value.trim()}”${where}. Try one word, or another name for it.`;
   };
   box.closest('.search').hidden = false; box.addEventListener('input', search);
   for (const b of buttons) b.addEventListener('click', () => { stage = stage === b.dataset.stage ? '' : b.dataset.stage; search(); });
